@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ValoHub - Agent Guide</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.3.4/dist/vue.global.prod.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #0f1923; color: #ece8e1; }
+        nav { background: #1a1a2e; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ff4655; }
+        nav a { color: #888; text-decoration: none; margin-left: 16px; cursor: pointer; }
+        nav a:hover, nav a.active { color: #ff4655; }
+        .brand { font-weight: bold; font-size: 18px; color: #ff4655; }
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1 { color: #ff4655; }
+        h2 { color: #ff4655; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { text-align: left; padding: 8px; border-bottom: 1px solid #ff4655; color: #ff4655; }
+        td { padding: 8px; border-bottom: 1px solid #2a2a3e; }
+        footer { background: #1a1a2e; color: #555; text-align: center; padding: 12px; margin-top: 30px; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <nav>
+            <span class="brand">ValoHub</span>
+            <div>
+                <a v-on:click="page='home'" v-bind:class="{active: page==='home'}">Home</a>
+                <a v-on:click="page='agents'" v-bind:class="{active: page==='agents'}">Agents</a>
+                <a v-on:click="page='maps'" v-bind:class="{active: page==='maps'}">Maps</a>
+            </div>
+        </nav>
+ 
+        <div class="container" v-if="page==='home'">
+            <h1>Welcome to ValoHub</h1>
+            <p>A quick reference guide for Valorant agents, roles, and maps. Pick an agent, learn their role, and figure out what works on each map.</p>
+            <p>Use the nav above to browse agents by role or check out the current map pool.</p>
+        </div>
+ 
+        <div class="container" v-if="page==='agents'">
+            <h1>Agents</h1>
+            <div v-for="role in agents" v-bind:key="role.role">
+                <h2>{{ role.role }}</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Agent</th>
+                            <th>Signature Ability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="agent in role.list" v-bind:key="agent.name">
+                            <td>{{ agent.name }}</td>
+                            <td>{{ agent.ability }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+ 
+        <div class="container" v-if="page==='maps'">
+            <h1>Maps</h1>
+            <ul>
+                <li v-for="map in maps" v-bind:key="map">{{ map }}</li>
+            </ul>
+        </div>
+ 
+        <footer>Valorant is better than CS</footer>
+    </div>
+ 
+    <script>
+        var app = Vue.createApp({
+            data: function() {
+                return {
+                    page: "home",
+                    agents: [
+                        {
+                            role: "Duelist",
+                            list: [
+                                { name: "Jett", ability: "Tailwind" },
+                                { name: "Reyna", ability: "Dismiss" },
+                                { name: "Raze", ability: "Paint Shells" }
+                            ]
+                        },
+                        {
+                            role: "Controller",
+                            list: [
+                                { name: "Omen", ability: "Dark Cover" },
+                                { name: "Brimstone", ability: "Sky Smokes" },
+                                { name: "Viper", ability: "Toxic Screen" }
+                            ]
+                        },
+                        {
+                            role: "Initiator",
+                            list: [
+                                { name: "Sova", ability: "Recon Bolt" },
+                                { name: "Breach", ability: "Fault Line" },
+                                { name: "Skye", ability: "Guiding Light" }
+                            ]
+                        },
+                        {
+                            role: "Sentinel",
+                            list: [
+                                { name: "Killjoy", ability: "Turret" },
+                                { name: "Cypher", ability: "Spycam" },
+                                { name: "Sage", ability: "Barrier Orb" }
+                            ]
+                        }
+                    ],
+                    maps: ["Ascent", "Bind", "Haven", "Split", "Icebox", "Breeze", "Fracture", "Pearl", "Lotus", "Sunset", "Abyss"]
+                };
+            }
+        });
+        app.mount("#app");
+    </script>
+</body>
+</html>
